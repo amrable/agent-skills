@@ -12,6 +12,7 @@ clear explanations, and learning through practice.
 | --- | --- | --- |
 | “Show me the big picture.” | [mental](skills/mental/SKILL.md) | Maps actors and communication with diagrams, from the simplest setup to the system you have now. |
 | “Help me learn by building it.” | [coach](skills/coach/SKILL.md) | Guides a learning project while you write the core logic and the agent handles supporting work. |
+| “Draw me how this works.” | [illustrator](skills/illustrator/SKILL.md) | Explains a topic or part of the code as a local HTML page with D2 diagrams and a jargon appendix. |
 
 ## What belongs here
 
@@ -92,6 +93,33 @@ requests, according to its description.
 
 See [the instructions](skills/coach/SKILL.md) and
 [source attribution and license status](skills/coach/SOURCE.md).
+
+## illustrator
+
+For visual learners. Reads the real code, then writes one plain local HTML page:
+a one-line answer, 2–5 D2 diagrams (big picture, flow, structure, states), short
+text that labels each picture, gotchas, `file:line` pointers, and an appendix
+that explains every piece of jargon.
+
+Requires [D2](https://d2lang.com) and Python 3. The bundled `scripts/build.py`
+compiles each diagram and inlines the SVGs into the page.
+
+### Install
+
+```sh
+npx skills add amrable/agent-skills --skill illustrator
+```
+
+### Use
+
+```text
+/illustrator how does a push notification get from the backend to a phone
+```
+
+Pages are written to `docs/illustrator/<slug>.html` in the current project, or
+`~/illustrator/` when there is no project.
+
+See [the instructions](skills/illustrator/SKILL.md).
 
 ## License
 
